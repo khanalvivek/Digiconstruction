@@ -1,6 +1,20 @@
 import { siteContent } from '../data/content-data.js';
 
 export function createHero() {
+  const heroContent = siteContent.hero || {};
+  const kicker = heroContent.kicker || 'Open BIM Learning Hub · AEC Curriculum & 3D Lab';
+  const title = heroContent.title || 'Learn BIM by dissecting\na real federated building.';
+  const lead =
+    heroContent.lead ||
+    'A structured digital engineering learning hub for architects, structural engineers, MEPF specialists, and BIM coordinators. Master clash resolution, ISO 19650 workflows, Scan-to-BIM tolerances, and GIS digital twins through interactive 3D labs and role-based modules.';
+  const primaryCta = heroContent.primaryCta || { text: 'Explore Learning Modules', href: '#blog' };
+  const secondaryCta = heroContent.secondaryCta || { text: 'Launch 3D Building Lab →', href: '#model' };
+  const highlights = heroContent.highlights || [
+    { label: '4 Role Tracks', detail: 'Arch · Structural · MEPF · Coordinator' },
+    { label: '3 Skill Tiers', detail: 'Beginner to Advanced Paths' },
+    { label: 'Live 3D & GIS', detail: 'Interactive IFC & Terrain Labs' },
+  ];
+
   const hero = document.createElement('section');
   hero.className = 'hero hero-cinematic';
   hero.id = 'top';
@@ -29,25 +43,37 @@ export function createHero() {
         <div class="hero-stagger-1">
           <div class="section-kicker">
             <span style="display: inline-block; width: 10px; height: 10px; background: #E05319;"></span>
-            <span>${siteContent.hero.kicker}</span>
+            <span>${kicker}</span>
           </div>
-          <h1 class="hero-title">${siteContent.hero.title.replace('\n', '<br />')}</h1>
+          <h1 class="hero-title">${title.replace('\n', '<br />')}</h1>
         </div>
 
         <div class="hero-stagger-2">
-          <p class="hero-lead">${siteContent.hero.lead}</p>
+          <p class="hero-lead">${lead}</p>
           <div class="hero-actions" style="margin-top: 26px;">
-            <a href="${siteContent.hero.primaryCta.href}" class="btn btn-primary">
+            <a href="${primaryCta.href}" class="btn btn-primary">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
               </svg>
-              <span>${siteContent.hero.primaryCta.text}</span>
+              <span>${primaryCta.text}</span>
             </a>
-            <a href="${siteContent.hero.secondaryCta.href}" class="btn btn-outline">
-              <span>${siteContent.hero.secondaryCta.text}</span>
+            <a href="${secondaryCta.href}" class="btn btn-outline">
+              <span>${secondaryCta.text}</span>
             </a>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(17, 17, 17, 0.14);">
+            ${highlights
+              .map(
+                (item) => `
+                <div>
+                  <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #111111;">${item.label}</div>
+                  <div style="font-size: 12px; color: var(--text-black-muted, #574F47); margin-top: 2px;">${item.detail}</div>
+                </div>
+              `
+              )
+              .join('')}
           </div>
         </div>
       </div>
@@ -55,6 +81,20 @@ export function createHero() {
       <!-- Wide-Screen Cinema Camera 3D Architectural & MEPF Walkthrough Frame -->
       <div class="cinematic-frame-wrapper hero-stagger-3">
         <div class="hero-walkthrough-host" id="hero-walkthrough-container" style="position: absolute; inset: 0;"></div>
+        <div class="cinema-viewfinder-overlay" aria-hidden="true">
+          <span class="vf-corner vf-tl"></span>
+          <span class="vf-corner vf-tr"></span>
+          <span class="vf-corner vf-bl"></span>
+          <span class="vf-corner vf-br"></span>
+          <div class="vf-top-meta">
+            <span><span class="vf-rec-dot"></span>LEARNING LAB 01 // FEDERATED MEPF &amp; STRUCTURAL PLENUM</span>
+            <span>ISO 19650 · IFC 4.3 · LOD 400</span>
+          </div>
+          <div class="vf-bottom-meta">
+            <span>DISCIPLINES: ARCH · STR · HVAC · FIRE · ELEC</span>
+            <span>SCROLL TO INTERACTIVE 3D EXPLORER &darr;</span>
+          </div>
+        </div>
       </div>
     </div>
   `;

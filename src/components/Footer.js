@@ -1,4 +1,7 @@
 export function createFooter() {
+  const isGeography = window.location.pathname.includes('geography');
+  const prefix = isGeography ? './index.html' : '';
+
   const footer = document.createElement('footer');
   footer.className = 'site-footer on-dark';
 
@@ -6,46 +9,47 @@ export function createFooter() {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col-brand">
-          <a href="#top" aria-label="Digiconstruction home">
+          <a href="${prefix}#top" aria-label="Digiconstruction home">
             <img src="./logo-light.png" alt="Digiconstruction" style="height: 76px; width: auto;" />
           </a>
           <p class="footer-lead">
-            A digital engineering awareness programme for architecture, engineering, and construction professionals. Contact: <a href="mailto:info.digiconstruction@gmail.com" style="color: var(--brand-blue-light);">info.digiconstruction@gmail.com</a>
+            An open BIM &amp; digital engineering learning hub for architecture, engineering, and construction professionals. Contact: <a href="mailto:info.digiconstruction@gmail.com" style="color: var(--brand-blue-light);">info.digiconstruction@gmail.com</a>
           </p>
         </div>
 
         <div class="footer-links-group">
           <div class="footer-links-col">
-            <div class="footer-links-title">Core Concepts</div>
-            <a href="#why" class="footer-link">Why BIM Matters</a>
-            <a href="#dimensions" class="footer-link">What a Model Carries (3D-7D)</a>
-            <a href="#standards" class="footer-link">Open Standards (ISO 19650)</a>
-            <a href="#myths" class="footer-link">Common Engineering Myths</a>
-            <a href="#contact" class="footer-link">Engineering Contact & Advisory</a>
+            <div class="footer-links-title">Learning Hub</div>
+            <a href="${prefix}#blog" class="footer-link">Role-Based Curriculum</a>
+            <a href="${prefix}#why" class="footer-link">Why BIM Matters</a>
+            <a href="${prefix}#dimensions" class="footer-link">What a Model Carries (3D–7D)</a>
+            <a href="${prefix}#standards" class="footer-link">Open Standards (ISO 19650)</a>
+            <a href="${prefix}#myths" class="footer-link">Common Engineering Myths</a>
           </div>
 
           <div class="footer-links-col">
             <div class="footer-links-title">Disciplines</div>
-            <a href="#disciplines" class="footer-link">Architectural Modeling</a>
-            <a href="#disciplines" class="footer-link">Structural Framing</a>
-            <a href="#disciplines" class="footer-link">Building Services (MEP)</a>
-            <a href="#disciplines" class="footer-link">Civil & Infrastructure</a>
+            <a href="${prefix}#disciplines" class="footer-link">Architectural Modeling</a>
+            <a href="${prefix}#disciplines" class="footer-link">Structural Framing</a>
+            <a href="${prefix}#disciplines" class="footer-link">Building Services (MEPF)</a>
+            <a href="${prefix}#disciplines" class="footer-link">Civil &amp; Infrastructure</a>
           </div>
 
           <div class="footer-links-col">
-            <div class="footer-links-title">Interactive Model</div>
-            <a href="#model" class="footer-link">Explore 3D Building</a>
-            <a href="#model" class="footer-link">Clash Detection Matrix</a>
-            <a href="#model" class="footer-link">Discipline Isolation</a>
-            <a href="#scan" class="footer-link">Scan-to-BIM Capture</a>
+            <div class="footer-links-title">Interactive Labs &amp; GIS</div>
+            <a href="${prefix}#model" class="footer-link">3D Building Explorer</a>
+            <a href="${prefix}#model" class="footer-link">Clash Detection Matrix</a>
+            <a href="./geography.html" class="footer-link">GIS &amp; Geography Twin</a>
+            <a href="${prefix}#scan" class="footer-link">Scan-to-BIM Capture</a>
+            <a href="${prefix}#contact" class="footer-link">Advisory &amp; Contact</a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; ${new Date().getFullYear()} Digiconstruction Digital Engineering. All Rights Reserved.</div>
+        <div>&copy; ${new Date().getFullYear()} Digiconstruction Digital Engineering Learning Hub. All Rights Reserved.</div>
         <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dark-muted)">
-          info.Digiconstruction@gmail.com &middot; OpenBIM, WebGL & Three.js
+          info.digiconstruction@gmail.com &middot; OpenBIM, GIS, WebGL &amp; Three.js
         </div>
       </div>
     </div>
