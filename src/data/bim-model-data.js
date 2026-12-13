@@ -8,7 +8,7 @@ export const BIM_CONFIG = {
   centerPoint: [90.0, 70.0, 12.0],
 
   blocks: [
-    { id: 'main_building', code: 'SF-HQ', name: 'Shadowframe Unified Headquarters Building', storeys: 6, gfa: '24,192 m²', bounds: [54, 42, 126, 98] }
+    { id: 'main_building', code: 'SF-HQ', name: 'Digiconstruction Unified Headquarters Building', storeys: 6, gfa: '24,192 m²', bounds: [54, 42, 126, 98] }
   ],
 
   storeys: [

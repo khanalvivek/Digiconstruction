@@ -1,12 +1,12 @@
 export const siteContent = {
   meta: {
-    title: "Shadowframe — Digital Engineering & 3D Building Information Modeling",
+    title: "Digiconstruction — Digital Engineering & 3D Building Information Modeling",
     description: "An interactive digital engineering platform for architects, structural engineers, and MEP specialists: explore building information modeling, spatial coordination, clash detection, and digital twins."
   },
   hero: {
     kicker: "BIM awareness for engineers",
     title: "Build it twice.\nOnce in the model, once on site.",
-    lead: "Shadowframe is an educational initiative for architecture, engineering, and construction (AEC) professionals. Discover how federated 3D models, data-rich schemas, and clash coordination prevent multimillion-dollar rework before ground is broken.",
+    lead: "Digiconstruction is an educational initiative for architecture, engineering, and construction (AEC) professionals. Discover how federated 3D models, data-rich schemas, and clash coordination prevent multimillion-dollar rework before ground is broken.",
     primaryCta: { text: "Explore 3D Building Model", href: "#model" },
     secondaryCta: { text: "Why BIM matters →", href: "#why" }
   },
@@ -252,7 +252,7 @@ export const siteContent = {
     details: [
       {
         label: "Direct Inquiries",
-        value: "info.shadowframe@gmail.com",
+        value: "info.Digiconstruction@gmail.com",
         note: "Typical response within 24 business hours"
       },
       {

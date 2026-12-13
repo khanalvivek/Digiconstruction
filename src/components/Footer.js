@@ -6,11 +6,11 @@ export function createFooter() {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col-brand">
-          <a href="#top" aria-label="Shadowframe home">
-            <img src="./logo-light.png" alt="Shadowframe" style="height: 76px; width: auto;" />
+          <a href="#top" aria-label="Digiconstruction home">
+            <img src="./logo-light.png" alt="Digiconstruction" style="height: 76px; width: auto;" />
           </a>
           <p class="footer-lead">
-            A digital engineering awareness programme for architecture, engineering, and construction professionals. Contact: <a href="mailto:info.shadowframe@gmail.com" style="color: var(--brand-blue-light);">info.shadowframe@gmail.com</a>
+            A digital engineering awareness programme for architecture, engineering, and construction professionals. Contact: <a href="mailto:info.digiconstruction@gmail.com" style="color: var(--brand-blue-light);">info.digiconstruction@gmail.com</a>
           </p>
         </div>
 
@@ -43,9 +43,9 @@ export function createFooter() {
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; ${new Date().getFullYear()} Shadowframe Digital Engineering. All Rights Reserved.</div>
+        <div>&copy; ${new Date().getFullYear()} Digiconstruction Digital Engineering. All Rights Reserved.</div>
         <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-dark-muted)">
-          info.shadowframe@gmail.com &middot; OpenBIM, WebGL & Three.js
+          info.Digiconstruction@gmail.com &middot; OpenBIM, WebGL & Three.js
         </div>
       </div>
     </div>

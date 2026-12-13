@@ -5,8 +5,8 @@ export function createHeader() {
   header.className = 'site-header';
   header.innerHTML = `
     <div class="container header-inner">
-      <a href="${prefix}#top" class="site-logo" aria-label="Shadowframe home">
-        <img src="./logo-dark.png" alt="Shadowframe" style="height: 68px; width: auto;" />
+      <a href="${prefix}#top" class="site-logo" aria-label="Digiconstruction home">
+        <img src="./logo-dark.png" alt="Digiconstruction" style="height: 68px; width: auto;" />
       </a>
       <nav class="nav-menu" aria-label="Main Navigation">
         <a href="${prefix}#model" class="nav-link">3D Model</a>
