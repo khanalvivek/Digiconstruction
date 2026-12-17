@@ -10,8 +10,8 @@ export class CameraManager {
     this.camera = new THREE.PerspectiveCamera(34, aspect, 0.3, 1200);
     this.camera.up.set(0, 0, 1);
 
-    this.defaultTarget = new THREE.Vector3(90.0, 70.0, 12.0);
-    this.defaultPosition = new THREE.Vector3(-15.0, -35.0, 75.0);
+    this.defaultTarget = new THREE.Vector3(90.0, 68.0, 10.5);
+    this.defaultPosition = new THREE.Vector3(14.0, -44.0, 78.0);
     this.camera.position.copy(this.defaultPosition);
 
     this.controls = new OrbitControls(this.camera, renderer.domElement);

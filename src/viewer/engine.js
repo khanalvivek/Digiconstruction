@@ -11,7 +11,7 @@ export class BimViewerEngine {
   constructor(containerElement) {
     this.container = containerElement;
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x16120F);
+    this.scene.background = new THREE.Color(0xB8C7D2);
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -26,7 +26,7 @@ export class BimViewerEngine {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.18;
+    this.renderer.toneMappingExposure = 1.00;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -58,19 +58,19 @@ export class BimViewerEngine {
     this.currentBankAngle = 0;
     this.walkSpline = new THREE.CatmullRomCurve3(
       [
-        new THREE.Vector3(60, 70, 2.3),     // Enter Level 0 West Lobby
-        new THREE.Vector3(73, 69, 2.5),     // Inspect CLASH-03 (Fire Main vs LED) & Supply Duct
-        new THREE.Vector3(85, 69, 2.5),     // Central MEPF Spine (Fire, Sprinklers, Cable Trays)
-        new THREE.Vector3(102, 70, 2.5),    // Cold & Hot Water Mains
-        new THREE.Vector3(114, 68, 2.1),    // Kitchen & Washroom Water Connections
-        new THREE.Vector3(114, 73, 2.1),    // Washroom Fixtures
-        new THREE.Vector3(98, 70, 6.8),     // Ascend to Level 1
-        new THREE.Vector3(84, 70, 6.8),     // Inspect CLASH-01 (Supply Duct vs RC Beam)
-        new THREE.Vector3(70, 52, 6.5),     // Engineering Workstations & Monitors
-        new THREE.Vector3(98, 86, 6.5),     // Ceiling Cassette AC Units & Branch Ducts
-        new THREE.Vector3(104, 72.5, 10.8), // Ascend to Level 2 & Inspect CLASH-02
-        new THREE.Vector3(78, 67, 10.6),    // Level 2 Server Racks & Cable Trays
-        new THREE.Vector3(62, 70, 2.4)      // Loop back to Level 0 Lobby
+        new THREE.Vector3(60, 70, 2.3),      // Enter Level 0 West Lobby
+        new THREE.Vector3(73, 69, 2.5),      // Inspect CLASH-03 (Fire Main vs LED) & Supply Duct
+        new THREE.Vector3(85, 69, 2.5),      // Central MEPF Spine (Fire, Sprinklers, Cable Trays)
+        new THREE.Vector3(102, 70, 2.5),     // Cold & Hot Water Mains
+        new THREE.Vector3(114, 68, 2.1),     // Kitchen & Washroom Water Connections
+        new THREE.Vector3(114, 73, 2.1),     // Washroom Fixtures
+        new THREE.Vector3(98, 70, 6.8),      // Ascend to Level 1
+        new THREE.Vector3(84, 70, 6.8),      // Inspect CLASH-01 (Supply Duct vs RC Beam)
+        new THREE.Vector3(70, 52, 6.5),      // Engineering Workstations & Monitors
+        new THREE.Vector3(98, 86, 6.5),      // Ceiling Cassette AC Units & Branch Ducts
+        new THREE.Vector3(104, 72.5, 10.8),  // Ascend to Level 2 & Inspect CLASH-02
+        new THREE.Vector3(78, 67, 10.6),     // Level 2 Server Racks & Cable Trays
+        new THREE.Vector3(62, 70, 2.4)       // Loop back to Level 0 Lobby
       ],
       true
     );
@@ -178,7 +178,7 @@ export class BimViewerEngine {
     if (this.isAutoWalkthrough) this.setAutoWalkthrough(false);
     this.building.setStoreyFilter(storeyId, displayMode);
     this.clashManager.filterByStorey(storeyId);
-   if (storeyId !== 'all') {
+    if (storeyId !== 'all') {
       const idx = parseInt(storeyId, 10);
       const cfg = BIM_CONFIG.storeys.find((s) => s.id === idx);
       this.cameraManager.focusStorey(cfg ? cfg.elevation + cfg.height / 2 : 12.0);
@@ -225,8 +225,8 @@ export class BimViewerEngine {
     this.renderMode = mode;
     this.lighting.setRenderMode(mode);
     this.building.setRenderMode(mode);
-    this.scene.background = new THREE.Color(mode === 'technical' ? 0x0C0A08 : 0x16120F);
-    this.renderer.toneMappingExposure = mode === 'technical' ? 1.05 : 1.18;
+    this.scene.background = new THREE.Color(mode === 'technical' ? 0x0C0A08 : 0xB8C7D2);
+    this.renderer.toneMappingExposure = mode === 'technical' ? 1.05 : 1.00;
   }
 
   rotateLeft() {
